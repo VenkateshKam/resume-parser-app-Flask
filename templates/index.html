@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Parser</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Resume Parser</h1>
+            <p>Upload a resume to extract relevant information!</p>
+        </header>
+        <main>
+            <form action="/" method="POST" enctype="multipart/form-data" class="upload-form">
+                <label for="resume">Upload Resume:</label>
+                <input type="file" id="resume" name="resume" accept=".pdf, .docx" required>
+                <button type="submit">Parse Resume</button>
+            </form>
+
+            <div class="output">
+                {% if data %}
+                <h2>Extracted Data:</h2>
+                <ul>
+                    <li><b>Name:</b> {{ data['Name'] }}</li>
+                    <li><b>Email:</b> {{ data['Email'] }}</li>
+                    <li><b>Phone:</b> {{ data['Phone'] }}</li>
+                    <li><b>Skills:</b> {{ data['Skills'] | join(', ') }}</li>
+                    <li><b>Experience Summary:</b> {{ data['Experience Summary'] }}</li>
+                </ul>
+                <h3>Experience Details:</h3>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Company</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for experience in data['Experience Details'] %}
+                        <tr>
+                            <td>{{ experience['Title'] }}</td>
+                            <td>{{ experience['Company'] }}</td>
+                            <td>{{ experience['Duration'] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% endif %}
+            </div>
+            
+        </main>
+        <footer>
+            <p>© 2025 Resume Parser | Built with Flask</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,114 @@
+/* General Reset */
+body, h1, h2, p, ul, li {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Body Styling */
+body {
+    background-color: #f4f4f9;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Container */
+.container {
+    background: #ffffff;
+    width: 80%;
+    max-width: 900px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Header Styling */
+header h1 {
+    font-size: 2.5em;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.2em;
+    color: #666;
+}
+
+/* Form Styling */
+.upload-form {
+    margin: 20px 0;
+}
+
+.upload-form label {
+    font-size: 1.1em;
+    color: #555;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.upload-form input[type="file"] {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto 15px auto;
+}
+
+.upload-form button {
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.upload-form button:hover {
+    background-color: #0056b3;
+}
+
+/* Output Styling */
+.output {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.output h2 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: #007BFF;
+}
+
+.output ul {
+    list-style: none;
+    padding: 0;
+}
+
+.output ul li {
+    margin-bottom: 8px;
+    font-size: 1.1em;
+    color: #444;
+}
+
+.output ul li b {
+    color: #000;
+}
+
+/* Footer Styling */
+footer {
+    margin-top: 30px;
+    color: #666;
+    font-size: 0.9em;
+}
